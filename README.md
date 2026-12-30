@@ -32,10 +32,10 @@ This repository treats **always-on root rules** (`AGENTS.md`, `GEMINI.md`, `CLAU
 
 Instead of running a fragile shell script that may overwrite existing configs, let your own coding agent inspect your environment and merge the template safely.
 
-Copy and paste the prompt below into your agent (replace `<REPO_URL>` with this repository's GitHub URL or local cloned path):
+Copy and paste the prompt below into your agent:
 
 ```text
-Configure my AI coding agent(s) using the persona template from <REPO_URL>.
+Configure my AI coding agent(s) using the persona template from https://github.com/LyKhan77/WorkflowAgent-byLee.
 
 Follow this exact sequence and DO NOT edit any files until I explicitly approve:
 

@@ -1,5 +1,9 @@
 # WorkflowAgent-byLee
 
+<p align="center">
+  <img src="./assets/poster.svg" alt="WorkflowAgent-byLee — Always-on principal-engineer persona and workflow template for AI coding agents" width="100%" />
+</p>
+
 A lean, single-source-of-truth behavioral persona and engineering workflow template for AI coding agents (Antigravity, Claude Code, Codex, Cursor, Oh My Pi, GitHub Copilot).
 
 Built to make agents act like a **demanding principal engineer** instead of a sycophantic code generator:
@@ -7,6 +11,14 @@ Built to make agents act like a **demanding principal engineer** instead of a sy
 - **Structured research & brainstorming** — locks *Destination*, *Out of Scope*, and *Fog of War*, explores breadth-first via round-based Q&A (`Q1`, `Q2`, `->` defaults), and verifies facts against primary sources before writing specs.
 - **Minimal, surgical execution** — states assumptions upfront, follows a strict reuse ladder, touches only requested scope, and verifies outcomes before claiming completion.
 - **Bilingual-friendly** — separates conversation language from technical/artifact language cleanly.
+
+---
+
+## Workflow Architecture
+
+<p align="center">
+  <img src="./assets/workflow.svg" alt="WorkflowAgent-byLee — End-to-end workflow architecture from user prompt through critical evaluation, research grilling, surgical execution, and optional companion ecosystem" width="100%" />
+</p>
 
 ---
 
@@ -24,6 +36,7 @@ This repository treats **always-on root rules** (`AGENTS.md`, `GEMINI.md`, `CLAU
 |---|---|
 | [`GUIDELINES.md`](./GUIDELINES.md) | **Single source of truth.** Standalone, zero-dependency base persona template with clean `<!-- Core Agent Guidelines -->` update markers. |
 | [`ADDONS.md`](./ADDONS.md) | Optional routing & precedence snippets for users with installed skills/tools (`ponytail`, `caveman`, Matt Pocock skills, Context7 MCP, RTK, Oh My Pi). |
+| [`assets/`](./assets) | Vector poster (`poster.svg`) and workflow architecture diagram (`workflow.svg`). |
 | [`LICENSE`](./LICENSE) | MIT License. |
 
 ---

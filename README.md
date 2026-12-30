@@ -28,6 +28,25 @@ This repository treats **always-on root rules** (`AGENTS.md`, `GEMINI.md`, `CLAU
 
 ---
 
+## Recommended Companion Stack & Credits (Optional — Install First)
+
+`GUIDELINES.md` works **standalone with zero external dependencies**. However, `WorkflowAgent-byLee` is designed as a lightweight orchestrator that correlates cleanly with—and builds upon—the work of the following open-source creators.
+
+If you want the full workflow, **install whichever companions fit your stack first** (from their official repositories below) before running the Agent Setup Prompt, so your agent automatically detects and wires them without dead routing rules:
+
+| Companion & Creator | How It Correlates with `WorkflowAgent-byLee` | Official Repo (Install First) |
+|---|---|---|
+| **Andrej Karpathy Skills** — *Multica / Forrest Chang* (distilled from *Andrej Karpathy*) | Forms the core of **Section 4 (Disciplined Execution)**: *Think Before Coding*, *Surgical Changes*, and *Goal-Driven Execution*. Already embedded in `GUIDELINES.md` (no separate install needed). | [`multica-ai/andrej-karpathy-skills`](https://github.com/multica-ai/andrej-karpathy-skills) |
+| **Matt Pocock's Agent Skills** — *Matt Pocock* | Powers **Section 3 (Research & Brainstorming Protocol)**: round-based decision-tree interviews (`grilling`), fresh-context primary-source subagents (`research`), and multi-session scope/fog-of-war mapping (`wayfinder`). | [`mattpocock/skills`](https://github.com/mattpocock/skills) |
+| **Ponytail** — *Dietrich Gebert* | Shapes the minimalism reuse ladder and skipped/risk footer in **Section 4**. Installing adds on-demand `lite`/`full`/`ultra` coding modes plus `ponytail-review` and `ponytail-audit`. | [`DietrichGebert/ponytail`](https://github.com/DietrichGebert/ponytail) |
+| **Caveman** — *Julius Brussee* | Inspires **Section 2 (Output Economy)** (answer-first, zero ceremony, verbatim payloads). Installing unlocks on-demand ultra-compression (`/caveman`, `/ultracave`) and `caveman-commit` / `caveman-review` without forcing broken grammar by default. | [`JuliusBrussee/caveman`](https://github.com/JuliusBrussee/caveman) |
+| **Context7 MCP** — *Upstash* | Reinforces **Section 1 (Zero Fabrication)** and **Section 3 (Primary Sources)** by supplying live, version-specific library and API documentation directly into context. | [`upstash/context7`](https://github.com/upstash/context7) |
+| **RTK (Rust Token Killer)** — *RTK AI* | Complements **Section 2 (Output Economy)** on the input side by condensing noisy shell command output before it enters your agent's context window. | [`rtk-ai/rtk`](https://github.com/rtk-ai/rtk) |
+
+See [`ADDONS.md`](./ADDONS.md) for quick-install pointers and agent-specific integration rules.
+
+---
+
 ## Quick Setup: Configure with Your Agent (Recommended)
 
 Instead of running a fragile shell script that may overwrite existing configs, let your own coding agent inspect your environment and merge the template safely.
@@ -43,7 +62,7 @@ Follow this exact sequence and DO NOT edit any files until I explicitly approve:
 2. Inspect my environment (read-only):
    - Detect which AI coding agents are installed and locate their global/root instruction files (e.g., `~/.gemini/GEMINI.md`, `~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md`, `~/.omp/agent/AGENTS.md`, `~/.copilot/copilot-instructions.md`, or `.cursor/rules/`).
    - Check which existing operational rules (e.g., RTK, Context7) or conflicting inline persona rules already exist.
-   - Check which optional skills/plugins/MCPs from `ADDONS.md` are actually installed (only suggest add-ons that exist locally).
+   - Check which optional companions from `ADDONS.md` are actually installed (only wire routing rules for companions that exist locally; list missing recommended companions as optional suggestions with their official repo links—do NOT auto-install them).
 3. Ask me in ONE concise round (with recommended defaults) to confirm:
    - `CONVERSATION_LANGUAGE` (e.g., English, Indonesian, or match user prompt) and `TECHNICAL_LANGUAGE` (default: Technical English).
    - Scope: global user root files vs current project root, and which detected agents to update.
@@ -87,12 +106,3 @@ Because the block is wrapped in explicit markers:
 ```
 
 Re-running the setup prompt safely replaces only the guidelines block without touching your other rules.
-
----
-
-## Inspirations & Credits
-
-- [`multica-ai/andrej-karpathy-skills`](https://github.com/multica-ai/andrej-karpathy-skills) — Core engineering guardrails (*Think Before Coding*, *Simplicity First*, *Surgical Changes*, *Goal-Driven Execution*).
-- [Matt Pocock's Agent Skills](https://github.com/mattpocock/skills) — Breadth-first decision-tree grilling (`grilling`), primary-source subagent research (`research`), and scope/fog-of-war mapping (`wayfinder`).
-- `ponytail` — Reuse ladder and strict implementation minimalism.
-- `caveman` — High signal-to-noise output economy discipline.

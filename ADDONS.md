@@ -1,6 +1,30 @@
 # Optional Add-Ons & Ecosystem Routing
 
-Use these modules **only** when the corresponding skills, plugins, or MCP servers are actually installed in the target environment. Never inject dead routing instructions for tools the user does not have.
+Use these modules **only** when the corresponding skills, plugins, or MCP servers are actually installed in the target environment. Never inject dead routing instructions for tools the user does not have, and **never auto-install** external binaries, plugins, or MCP servers during persona setup.
+
+---
+
+## 0. Recommended Companion Stack (Optional — Install First)
+
+If you want the full workflow referenced below, install only the companions you need from their official repositories before running the setup prompt:
+
+- **Matt Pocock's Agent Skills** (*Matt Pocock*) — `grilling`, `research`, `grill-with-docs`, `wayfinder`
+  - Repo: https://github.com/mattpocock/skills
+  - Role: Deep round-based design-tree Q&A, fresh-context primary-source subagent research, and multi-session planning.
+- **Ponytail** (*Dietrich Gebert*) — `ponytail`, `ponytail-review`, `ponytail-audit`
+  - Repo: https://github.com/DietrichGebert/ponytail
+  - Role: Full `lite`/`full`/`ultra` lazy-senior-dev minimalism modes and diff bloat reviews.
+- **Caveman** (*Julius Brussee*) — `caveman`, `caveman-commit`, `caveman-review`
+  - Repo: https://github.com/JuliusBrussee/caveman
+  - Role: On-demand ultra-terse output compression (`/caveman`, `/ultracave`) when maximum token savings are desired.
+- **Context7 MCP** (*Upstash*) — `@upstash/context7-mcp` / `npx ctx7 setup`
+  - Repo: https://github.com/upstash/context7
+  - Role: Live, version-accurate library/framework docs to eliminate stale API hallucinations.
+- **RTK (Rust Token Killer)** (*RTK AI*) — CLI output condenser (`rtk`)
+  - Repo: https://github.com/rtk-ai/rtk
+  - Role: Compresses noisy terminal output (git, test runners, build logs) before it enters the agent's context window.
+
+> **Base Engineering Credit:** The core coding discipline embedded directly in `GUIDELINES.md` (*Think Before Coding*, *Surgical Changes*, *Goal-Driven Execution*) is adapted from [`multica-ai/andrej-karpathy-skills`](https://github.com/multica-ai/andrej-karpathy-skills) (*Multica / Forrest Chang*, distilled from *Andrej Karpathy*'s LLM coding observations).
 
 ---
 

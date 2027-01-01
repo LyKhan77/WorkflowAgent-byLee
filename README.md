@@ -1,7 +1,7 @@
-# WorkflowAgent-byLee
+# AntiYesMan-byLee
 
 <p align="center">
-  <img src="./assets/poster.svg" alt="WorkflowAgent-byLee — Always-on principal-engineer persona and workflow template for AI coding agents" width="100%" />
+  <img src="./assets/poster.svg" alt="AntiYesMan-byLee — Always-on principal-engineer persona and workflow template for AI coding agents" width="100%" />
 </p>
 
 A lean, single-source-of-truth behavioral persona and adaptive engineering workflow template for AI coding agents (Antigravity, Claude Code, Codex, Cursor, Oh My Pi, GitHub Copilot).
@@ -17,7 +17,7 @@ Built to make agents act like a **demanding principal engineer** instead of a sy
 ## Workflow Architecture
 
 <p align="center">
-  <img src="./assets/workflow.svg" alt="WorkflowAgent-byLee — Adaptive Light/Medium/Large engineering workflow from critical evaluation through discovery, single-owner spec/execution routing, verification, and optional companion ecosystem" width="100%" />
+  <img src="./assets/workflow.svg" alt="AntiYesMan-byLee — Adaptive Light/Medium/Large engineering workflow from critical evaluation through discovery, single-owner spec/execution routing, verification, and optional companion ecosystem" width="100%" />
 </p>
 
 ---
@@ -43,11 +43,11 @@ This repository treats **always-on root rules** (`AGENTS.md`, `GEMINI.md`, `CLAU
 
 ## Recommended Companion Stack & Credits (Optional — Install First)
 
-`GUIDELINES.md` works **standalone with zero external dependencies**. However, `WorkflowAgent-byLee` is designed as a lightweight orchestrator that correlates cleanly—with strict single-owner boundaries to avoid overlap—with the work of these open-source creators.
+`GUIDELINES.md` works **standalone with zero external dependencies**. However, `AntiYesMan-byLee` is designed as a lightweight orchestrator that correlates cleanly—with strict single-owner boundaries to avoid overlap—with the work of these open-source creators.
 
 If you want the full ecosystem, **install whichever companions fit your workflow first** (from their official repositories below) before running the Agent Setup Prompt, so your agent detects and wires only what exists locally:
 
-| Companion & Creator | How It Correlates with `WorkflowAgent-byLee` | Official Repo (Install First) |
+| Companion & Creator | How It Correlates with `AntiYesMan-byLee` | Official Repo (Install First) |
 |---|---|---|
 | **Andrej Karpathy Skills** — *Multica / Forrest Chang* (distilled from *Andrej Karpathy*) | Forms the core guardrails in **Section 4**: *Think Before Coding*, *Surgical Changes*, and *Goal-Driven Verification*. Already embedded in `GUIDELINES.md` (no separate install needed). | [`multica-ai/andrej-karpathy-skills`](https://github.com/multica-ai/andrej-karpathy-skills) |
 | **Matt Pocock's Agent Skills** — *Matt Pocock* | Owns **Section 3 (Discovery & Alignment)**: round-based decision-tree Q&A (`grilling`), fresh-context primary-source subagents (`research`), and multi-session scope mapping (`wayfinder`). | [`mattpocock/skills`](https://github.com/mattpocock/skills) |
@@ -69,7 +69,7 @@ Instead of running a fragile shell script that may overwrite existing configs, l
 Copy and paste the prompt below into your agent:
 
 ```text
-Configure my AI coding agent(s) using the persona template from https://github.com/LyKhan77/WorkflowAgent-byLee.
+Configure my AI coding agent(s) using the persona template from https://github.com/LyKhan77/AntiYesMan-byLee.
 
 Follow this exact sequence and DO NOT edit any files until I explicitly approve:
 

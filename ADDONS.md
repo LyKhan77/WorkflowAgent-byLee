@@ -10,13 +10,19 @@ If you want the full workflow referenced below, install only the companions you 
 
 - **Matt Pocock's Agent Skills** (*Matt Pocock*) — `grilling`, `research`, `grill-with-docs`, `wayfinder`
   - Repo: https://github.com/mattpocock/skills
-  - Role: Deep round-based design-tree Q&A, fresh-context primary-source subagent research, and multi-session planning.
+  - Role: Breadth-first decision-tree Q&A (`grilling`), fresh-context primary-source subagent research (`research`), and multi-session scope mapping (`wayfinder`). Owns **Discovery** so it never overlaps with Superpowers `brainstorming`.
+- **OpenSpec** (*Fission AI*) — `@fission-ai/openspec` (`openspec/specs/` & `openspec/changes/`)
+  - Repo: https://github.com/Fission-AI/OpenSpec
+  - Role: Persistent living-spec change ledger (`propose` -> delta `specs/` -> `apply` -> `validate` & `archive`) for **Large** work in projects that adopt `openspec/`. Replaces point-in-time `docs/superpowers/specs/` when present.
+- **Superpowers** (*Jesse Vincent / Prime Radiant*) — `systematic-debugging`, `writing-plans`, `using-git-worktrees`, `executing-plans`, `subagent-driven-development`, `test-driven-development`, `verification-before-completion`, `requesting-code-review`, `finishing-a-development-branch`
+  - Repo: https://github.com/obra/superpowers
+  - Role: Adaptive **Execution Engine** for **Medium/Large** work (root-cause debugging, tactical TDD plans, branch/worktree isolation, compaction-proof execution, hard verification, and diff review). Skipped on **Light** changes to avoid ceremony bloat.
 - **Ponytail** (*Dietrich Gebert*) — `ponytail`, `ponytail-review`, `ponytail-audit`
   - Repo: https://github.com/DietrichGebert/ponytail
-  - Role: Full `lite`/`full`/`ultra` lazy-senior-dev minimalism modes and diff bloat reviews.
+  - Role: Full `lite`/`full`/`ultra` minimalism modes and diff bloat reviews across all scales.
 - **Caveman** (*Julius Brussee*) — `caveman`, `caveman-commit`, `caveman-review`
   - Repo: https://github.com/JuliusBrussee/caveman
-  - Role: On-demand ultra-terse output compression (`/caveman`, `/ultracave`) when maximum token savings are desired.
+  - Role: On-demand ultra-terse output compression (`/caveman`, `/ultracave`) when maximum token savings are explicitly requested.
 - **Context7 MCP** (*Upstash*) — `@upstash/context7-mcp` / `npx ctx7 setup`
   - Repo: https://github.com/upstash/context7
   - Role: Live, version-accurate library/framework docs to eliminate stale API hallucinations.
@@ -24,30 +30,42 @@ If you want the full workflow referenced below, install only the companions you 
   - Repo: https://github.com/rtk-ai/rtk
   - Role: Compresses noisy terminal output (git, test runners, build logs) before it enters the agent's context window.
 
-> **Base Engineering Credit:** The core coding discipline embedded directly in `GUIDELINES.md` (*Think Before Coding*, *Surgical Changes*, *Goal-Driven Execution*) is adapted from [`multica-ai/andrej-karpathy-skills`](https://github.com/multica-ai/andrej-karpathy-skills) (*Multica / Forrest Chang*, distilled from *Andrej Karpathy*'s LLM coding observations).
+> **Base Engineering Credit:** The core coding discipline embedded directly in `GUIDELINES.md` (*Think Before Coding*, *Surgical Changes*, *Goal-Driven Verification*) is adapted from [`multica-ai/andrej-karpathy-skills`](https://github.com/multica-ai/andrej-karpathy-skills) (*Multica / Forrest Chang*, distilled from *Andrej Karpathy*'s LLM coding observations).
 
 ---
 
-## 1. Skill & Tool Routing Block
+## 1. Anti-Redundancy Ownership Rules
+
+When combining multiple ecosystems, enforce **one owner per phase** so skills never collide:
+1. **Discovery Q&A:** Use `grilling` (Matt Pocock) — do **not** run Superpowers `brainstorming` alongside it.
+2. **Living Spec vs Tactical Plan:** Use `OpenSpec` **only** when the repository already contains `openspec/` (or the user explicitly asks for it). When OpenSpec is active, it owns the spec (`proposal.md` + delta `specs/` + `archive`) instead of `docs/superpowers/specs/`. Avoid duplicate task checklists: either let Superpowers `writing-plans` point `Spec:` at `openspec/changes/<name>/` for detailed TDD steps, or use `OpenSpec apply` directly and skip `writing-plans`.
+3. **Scale Gate:** Bypass OpenSpec, `writing-plans`, and `using-git-worktrees` completely on **Light** (1–2 file) tasks.
+
+---
+
+## 2. Skill & Tool Routing Block
 
 Append inside `<!-- Core Agent Guidelines -->` (replacing `{{OPTIONAL_ADDONS}}`), keeping **only** the rows that exist in the user's environment:
 
 ```markdown
 
 ## 5. Skill & Tool Routing
-Load installed skills on-demand rather than duplicating procedures inline:
-- **Research / Fact-finding:** `research` (primary sources, fresh context)
-- **Structured Q&A / Stress-Testing:** `grilling` / `grill-with-docs`
-- **Multi-Session Ambiguous Planning:** `wayfinder`
-- **Minimalist Coding / Review:** `ponytail` / `ponytail-review`
-- **Ultra-Terse Chat Compression:** `caveman` (invoke only when explicitly requested via `/caveman` or `/caveman ultra`)
-- **Library / Framework / API Docs:** Context7 MCP (`resolve-library-id` -> `query-docs`)
-- **Condensed Shell Output:** RTK rules (preserved per agent)
+Load installed skills on-demand matched to task scale (single owner per phase—never stack overlapping workflows):
+- **Discovery & Alignment (Section 3):** `grilling` / `grill-with-docs` (Q&A rounds), `research` (primary-source subagent), `wayfinder` (multi-session fog) — skip overlapping `brainstorming`
+- **Large Living Spec (Artifact Owner):** `openspec` (`propose` -> `validate` & `archive`) **only** when the repo uses `openspec/` or the user requests it; replaces `docs/superpowers/specs/` (avoid duplicate task lists with `writing-plans`)
+- **Adaptive Execution Engine (Medium / Large):**
+  - *Root-cause debugging:* `systematic-debugging` (prove cause before patching)
+  - *Planning & isolation:* `writing-plans` (default when no OpenSpec, or TDD breakdown pointing at OpenSpec) -> `using-git-worktrees` -> `executing-plans` or `subagent-driven-development` (parallel only for independent tasks)
+  - *Testing & proof:* `test-driven-development` (non-trivial logic), `verification-before-completion` (hard evidence)
+  - *Review & close:* `requesting-code-review` / `ponytail-review` -> `finishing-a-development-branch`
+- **Minimalism & Code Craft (All Scales):** `ponytail` (`full` default; `ultra` when challenging scope)
+- **Output & Context Economy:** `caveman` (explicit `/caveman` or `/caveman ultra` only), RTK rules (shell condensation)
+- **Live Library / API Docs:** Context7 MCP (`resolve-library-id` -> `query-docs`)
 ```
 
 ---
 
-## 2. Agent-Specific Precedence & Integration Notes
+## 3. Agent-Specific Precedence & Integration Notes
 
 ### Oh My Pi (`~/.omp/agent/AGENTS.md`) — `caveman-plugin` Override
 If `~/.omp/caveman-plugin` is installed and forces always-on terse grammar, insert this note directly below `# Core Agent Guidelines`:
@@ -69,7 +87,7 @@ Wrap the `<!-- Core Agent Guidelines -->` block with Cursor frontmatter:
 
 ```markdown
 ---
-description: Core Agent Guidelines — strict technical critique, breadth-first research, and minimal surgical execution
+description: Core Agent Guidelines — strict technical critique, breadth-first research, and adaptive surgical execution
 alwaysApply: true
 ---
 ```
@@ -78,13 +96,13 @@ alwaysApply: true
 - Append `<!-- Core Agent Guidelines -->` without removing existing project/global operational rules.
 
 ### GitHub Copilot (`~/.copilot/copilot-instructions.md` or `.github/copilot-instructions.md`)
-- Omit skill-invocation rows in Section 5 if your Copilot setup does not load `SKILL.md` files; the standalone rules in `GUIDELINES.md` already cover minimalism, output economy, and structured research inline.
+- Omit skill-invocation rows in Section 5 if your Copilot setup does not load `SKILL.md` files; the standalone rules in `GUIDELINES.md` already cover scale triage, minimalism, output economy, and structured research inline.
 
 ---
 
-## 3. Reference Configuration Example (Indonesian + Full Ecosystem)
+## 4. Reference Configuration Example (Adaptive Bilingual + Full Ecosystem)
 
-Example parameter values for a bilingual developer using Antigravity, Codex, Oh My Pi, and Copilot:
-- `{{CONVERSATION_LANGUAGE}}`: `Indonesian`
-- `{{TECHNICAL_LANGUAGE}}`: `Technical English`
-- Enabled add-ons: `research`, `grilling`, `grill-with-docs`, `wayfinder`, `ponytail`, `caveman`, `Context7 MCP`, `RTK`, plus the Oh My Pi precedence note.
+Example setup for a developer using Antigravity, Codex, Oh My Pi, and Copilot:
+- **Conversation language:** Adaptive to user's prompt language (or pinned to a preferred language such as `Indonesian` on personal machines)
+- **Technical & artifact language:** `Technical English`
+- **Enabled add-ons:** `grilling`, `research`, `grill-with-docs`, `wayfinder`, `openspec` (per-repo when `openspec/` exists), `superpowers` execution engine (`systematic-debugging`, `writing-plans`, `using-git-worktrees`, `executing-plans`, `subagent-driven-development`, `test-driven-development`, `verification-before-completion`, `requesting-code-review`, `finishing-a-development-branch`), `ponytail`, `caveman`, `Context7 MCP`, `RTK`, plus the Oh My Pi precedence note.

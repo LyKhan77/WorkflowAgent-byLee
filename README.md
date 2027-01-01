@@ -73,7 +73,7 @@ Configure my AI coding agent(s) using the persona template from https://github.c
 
 Follow this exact sequence and DO NOT edit any files until I explicitly approve:
 
-1. Read `GUIDELINES.md` and `ADDONS.md` from the repository.
+1. Read `GUIDELINES.md` and `ADDONS.md` from the repository. (If network/web fetch is unavailable in your environment, ask me to clone the repository locally and provide the local path instead.)
 2. Inspect my environment (read-only):
    - Detect which AI coding agents are installed and locate their global/root instruction files (e.g., `~/.gemini/GEMINI.md`, `~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md`, `~/.omp/agent/AGENTS.md`, `~/.copilot/copilot-instructions.md`, or `.cursor/rules/`).
    - Check which existing operational rules (e.g., RTK, Context7) or conflicting inline persona rules already exist.
@@ -96,7 +96,7 @@ Follow this exact sequence and DO NOT edit any files until I explicitly approve:
 If you prefer setting it up manually:
 
 1. Copy the block between `<!-- Core Agent Guidelines -->` and `<!-- End Core Agent Guidelines -->` from [`GUIDELINES.md`](./GUIDELINES.md).
-2. Remove `{{OPTIONAL_ADDONS}}` (or replace it with matching rows from [`ADDONS.md`](./ADDONS.md)). Optionally pin a fixed conversation language if you do not want adaptive matching.
+2. Optionally append matching routing rows from [`ADDONS.md`](./ADDONS.md) directly before `<!-- End Core Agent Guidelines -->`, or pin a fixed conversation language if you do not want adaptive matching.
 3. Paste it into your agent's root instruction file (preserving existing operational rules):
 
 | Agent | Global Root File | Project-Level File |

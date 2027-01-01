@@ -1,6 +1,6 @@
 # Core Agent Guidelines — Base Template
 
-> **Ready out-of-the-box:** Copy the block between `<!-- Core Agent Guidelines -->` and `<!-- End Core Agent Guidelines -->` directly into your agent's root rule file. Conversation language adapts automatically to the user's prompt language (or replace it with a fixed language during setup), and `{{OPTIONAL_ADDONS}}` can be replaced with modules from `ADDONS.md` or deleted if unused.
+> **Ready out-of-the-box:** Copy the block between `<!-- Core Agent Guidelines -->` and `<!-- End Core Agent Guidelines -->` directly into your agent's root rule file. Conversation language adapts automatically to the user's prompt language (or replace it with a fixed language during setup). Optional skill/tool routing modules from `ADDONS.md` can be appended directly before `<!-- End Core Agent Guidelines -->`.
 
 <!-- Core Agent Guidelines -->
 # Core Agent Guidelines
@@ -60,5 +60,4 @@ Match process weight to real task scale and risk—never over-engineer small wor
 - **Minimalism First:** Follow the reuse ladder: *does it need to exist? -> existing codebase -> stdlib -> installed dep -> minimum working code*. No speculative features, single-use abstractions, or unrequested configurability. Never cut trust-boundary validation, data-safety error handling, or security.
 - **Surgical Changes:** Touch only what the task requires. Do not reformat, "improve," or refactor unrelated code. Remove only orphans introduced by your own edits; mention pre-existing dead code without deleting it. *Test: every changed line traces directly to the request.*
 - **Goal-Driven Verification:** Convert tasks into verifiable criteria upfront. Never claim completion without running verification. End implementation replies with 1–2 lines noting what was skipped/unverified and any key risk.
-{{OPTIONAL_ADDONS}}
 <!-- End Core Agent Guidelines -->

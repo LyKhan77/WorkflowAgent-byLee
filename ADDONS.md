@@ -45,12 +45,12 @@ When combining multiple ecosystems, enforce **one owner per phase** so skills ne
 
 ## 2. Skill & Tool Routing Block
 
-Append inside `<!-- Core Agent Guidelines -->` (replacing `{{OPTIONAL_ADDONS}}`), keeping **only** the rows that exist in the user's environment:
+Append inside `<!-- Core Agent Guidelines -->` (directly before `<!-- End Core Agent Guidelines -->`), keeping **only** the rows that exist in the user's environment:
 
 ```markdown
 
 ## 5. Skill & Tool Routing
-Load installed skills on-demand matched to task scale (single owner per phase—never stack overlapping workflows):
+These root guidelines supersede `using-superpowers` auto-invocation defaults: skip `brainstorming` in favor of `grilling`, and skip formal skill ceremonies on **Light** tasks. Load installed skills on-demand matched to task scale (single owner per phase—never stack overlapping workflows):
 - **Discovery & Alignment (Section 3):** `grilling` / `grill-with-docs` (Q&A rounds), `research` (primary-source subagent), `wayfinder` (multi-session fog) — skip overlapping `brainstorming`
 - **Large Living Spec (Artifact Owner):** `openspec` (`propose` -> `validate` & `archive`) **only** when the repo uses `openspec/` or the user requests it; replaces `docs/superpowers/specs/` (avoid duplicate task lists with `writing-plans`)
 - **Adaptive Execution Engine (Medium / Large):**
